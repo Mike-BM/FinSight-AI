@@ -75,6 +75,18 @@
   - [x] Add "Analyzing..." text during prediction generation
   - [x] Enhance empty states with helpful messages
   - [x] Add responsive layout improvements for mobile
+- [x] Step 14: Unique Features - Community & AI Coach
+  - [x] Create PeerComparison component with anonymous peer insights
+  - [x] Add peer ranking display (Top X% of similar businesses)
+  - [x] Implement revenue comparison bar chart with Recharts
+  - [x] Add location-based insights and tips from top performers
+  - [x] Create BusinessCoach component with chat interface
+  - [x] Implement voice recording with MediaRecorder API
+  - [x] Add message suggestions and AI insights display
+  - [x] Create business-coach Edge Function with Gemini API
+  - [x] Deploy business-coach Edge Function
+  - [x] Create InsightsPage with tabs for Community and AI Coach
+  - [x] Add Insights route to navigation
 
 ## Notes
 - **Authentication**: Email/password (no SMS provider needed)
@@ -108,6 +120,10 @@
 ✅ **Multi-language** - English, Swahili, French
 ✅ **Responsive Design** - Mobile-first with desktop enhancements
 ✅ **Cash/Mobile Money Tracking** - Breakdown with progress bars
+✅ **Search & Filters** - Transaction search with date range filters
+✅ **Delete Confirmation** - Safe transaction deletion with dialogs
+✅ **Community Insights** - Anonymous peer comparison and rankings
+✅ **AI Business Coach** - Conversational AI with voice input support
 
 ## Technical Stack
 - **Frontend**: React + TypeScript + Vite + Tailwind CSS + shadcn/ui

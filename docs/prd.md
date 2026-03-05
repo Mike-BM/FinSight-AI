@@ -16,7 +16,7 @@ A financial intelligence application designed for African SMEs (Small and Medium
 - OTP verification step
 
 ### 2.2 Dashboard
-- Sidebar navigation with sections: Dashboard, Transactions, Predictions, Settings
+- Sidebar navigation with sections: Dashboard, Transactions, Predictions, Community, AI Coach, Settings
 - Top bar displaying user name and language selector
 - Main dashboard displays:
   - Current balance (calculated from all transactions)
@@ -51,7 +51,28 @@ A financial intelligence application designed for African SMEs (Small and Medium
 - Audio recording functionality
 - Voice-to-text conversion for transaction input
 
-### 2.7 Settings
+### 2.7 Community & Peer Insights
+- Peer comparison component displaying:
+  - User's percentile rank among similar businesses
+  - Community size (number of similar businesses)
+  - Revenue comparison chart (User vs Average vs Top 10% vs Best)
+  - Location-based insights (area name, rent comparison, market trends)
+- Anonymous tips from top performers with like counts
+- Business type and location-based benchmarking
+
+### 2.8 AI Business Coach
+- Chat interface with message history
+- Text input for questions
+- Voice recording capability for voice queries
+- AI-generated responses with:
+  - Contextual advice based on user's financial data
+  - Suggested follow-up questions
+  - Insight cards (warnings, opportunities)
+- Pre-loaded conversation starters
+- Smooth scrolling message display
+- Loading states during AI response generation
+
+### 2.9 Settings
 - Language selection (English, Swahili, French)
 - User profile management
 
@@ -62,6 +83,8 @@ A financial intelligence application designed for African SMEs (Small and Medium
 - Phone number
 - Name
 - Preferred language
+- Business type
+- Location/area
 - Account creation and update timestamps
 
 ### 3.2 Transaction Data
@@ -90,6 +113,19 @@ A financial intelligence application designed for African SMEs (Small and Medium
 - Improvement advice
 - Last update timestamp
 
+### 3.5 Community Data
+- Aggregated anonymous statistics by business type and location
+- Revenue benchmarks (average, top 10%, best)
+- Location-based market insights
+- Anonymous tips from top performers with engagement metrics
+
+### 3.6 AI Coach Conversation Data
+- Conversation ID
+- User ID
+- Message history (role, content, timestamp)
+- Suggested actions
+- Insight cards generated
+
 ## 4. User Interface Components
 
 ### 4.1 Key Components
@@ -101,11 +137,18 @@ A financial intelligence application designed for African SMEs (Small and Medium
 - Prediction Card: Daily forecast display with confidence metrics
 - Alert Banner: Styled warning banner for financial alerts
 - Voice Recorder: Recording button with active state indication
+- Peer Comparison Card: Bar chart with revenue comparison and location insights
+- Tips List: Anonymous tips from top performers with like counts
+- Chat Interface: Message bubbles with user/assistant distinction, suggestion chips, insight cards
+- Voice Input Button: Microphone toggle with recording state
 
 ### 4.2 Design Guidelines
 - Mobile-first responsive design
-- Color scheme: Emerald (success), Amber (warning), Rose (danger), Slate (neutral)
+- Color scheme: Emerald (success), Amber (warning), Rose (danger), Slate (neutral), Purple (premium features)
 - Use of shadcn/ui components: Button, Card, Input, Dialog, Select, Badge, Progress
+- Animation library: Framer Motion for smooth transitions
+- Chart library: Recharts for data visualization
+- Icons: Lucide React
 - Optional African-inspired warm color accents
 
 ## 5. API Integration
@@ -135,6 +178,16 @@ A financial intelligence application designed for African SMEs (Small and Medium
 - Accept payment notifications
 - Auto-create transaction records
 
+### 5.7 Community Insights API
+- Fetch aggregated peer comparison data by business type and location
+- Retrieve anonymous tips from top performers
+- Get location-based market insights
+
+### 5.8 AI Business Coach API
+- Send user query with context (user data, transaction history)
+- Receive AI-generated response with suggestions and insights
+- Support voice-to-text conversion for voice queries
+
 ## 6. Multilingual Support
 - Supported languages: English, Swahili, French
 - Language switcher in settings page
@@ -144,7 +197,7 @@ A financial intelligence application designed for African SMEs (Small and Medium
 
 ### 7.1 Backend Services
 - Database: Supabase (PostgreSQL)
-- AI Services: OpenAI GPT-4 for predictions, OpenAI Whisper for voice transcription
+- AI Services: OpenAI GPT-4 for predictions and business coach, OpenAI Whisper for voice transcription
 
 ### 7.2 Key Functionalities
 - Error handling for all API operations
@@ -152,6 +205,8 @@ A financial intelligence application designed for African SMEs (Small and Medium
 - Try-catch blocks for database operations
 - Console logging for debugging
 - Mobile responsive design mandatory
+- Real-time message updates in chat interface
+- Smooth scrolling and animations
 
 ## 8. Implementation Priority
 
@@ -163,8 +218,10 @@ A financial intelligence application designed for African SMEs (Small and Medium
 6. AI prediction feature
 7. Credit score calculation
 8. Voice transcription integration
-9. UI polish and animations
-10. Deployment
+9. Community & Peer Insights feature
+10. AI Business Coach feature
+11. UI polish and animations
+12. Deployment
 
 ## 9. AI Prediction Logic
 
@@ -180,3 +237,36 @@ The AI system analyzes the last 90 days of transaction history and generates:
 - Identifies key factors affecting creditworthiness
 - Generates actionable advice for score improvement
 - Updates score periodically based on new transactions
+
+## 10. Community & Peer Insights Logic
+
+### 10.1 Peer Comparison
+- Aggregate anonymous data from businesses with similar type and location
+- Calculate user's percentile rank
+- Display revenue benchmarks (average, top 10%, best performer)
+- Provide location-specific insights (rent comparison, market trends)
+
+### 10.2 Anonymous Tips
+- Collect and display tips from top-performing businesses
+- Track engagement metrics (likes)
+- Filter tips by relevance to user's business type
+
+## 11. AI Business Coach Logic
+
+### 11.1 Contextual Responses
+- Analyze user query combined with:
+  - Transaction history
+  - Cash flow patterns
+  - Credit score
+  - Business type and location
+  - Peer comparison data
+- Generate personalized advice
+- Provide actionable suggestions
+- Identify opportunities and warnings
+
+### 11.2 Conversation Flow
+- Maintain message history for context
+- Offer suggested follow-up questions
+- Display insight cards for key findings
+- Support both text and voice input
+- Smooth scrolling to latest message
