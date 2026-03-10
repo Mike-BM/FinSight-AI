@@ -2,6 +2,9 @@ import { useEffect, useState } from 'react';
 import { useAuth } from '@/contexts/AuthContext';
 import { AppLayout } from '@/components/layouts/AppLayout';
 import { CashFlowChart } from '@/components/dashboard/CashFlowChart';
+import { MarketDayCard } from '@/components/african/MarketDayCard';
+import { MpesaConnectCard } from '@/components/african/MpesaConnectCard';
+import { SeasonalAlerts } from '@/components/african/SeasonalAlerts';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -368,16 +371,27 @@ export default function DashboardPage() {
         {/* Main Content Grid */}
         <div className="grid gap-4 lg:grid-cols-3">
           {/* Cash Flow Chart - Takes 2 columns */}
-          <div className="lg:col-span-2">
+          <div className="lg:col-span-2 space-y-4">
             <CashFlowChart data={stats.cash_flow_data} language={profile?.language} />
+            
+            {/* African-Specific Features Row */}
+            <div className="grid gap-4 md:grid-cols-2">
+              <MarketDayCard transactions={stats.recent_transactions} />
+              <MpesaConnectCard isConnected={false} />
+            </div>
           </div>
 
-          {/* Recent Transactions */}
-          <Card className="card-enhanced">
-            <CardHeader>
-              <CardTitle>{t.recent_transactions}</CardTitle>
-            </CardHeader>
-            <CardContent>
+          {/* Right Column */}
+          <div className="space-y-4">
+            {/* Seasonal Alerts */}
+            <SeasonalAlerts currentMonth={new Date().getMonth()} />
+            
+            {/* Recent Transactions */}
+            <Card className="card-enhanced">
+              <CardHeader>
+                <CardTitle>{t.recent_transactions}</CardTitle>
+              </CardHeader>
+              <CardContent>
               {stats.recent_transactions.length === 0 ? (
                 <div className="text-center py-8">
                   <p className="text-muted-foreground text-sm mb-4">No recent transactions</p>
@@ -445,6 +459,7 @@ export default function DashboardPage() {
               )}
             </CardContent>
           </Card>
+          </div>
         </div>
       </div>
     </AppLayout>

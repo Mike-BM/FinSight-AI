@@ -87,6 +87,22 @@
   - [x] Deploy business-coach Edge Function
   - [x] Create InsightsPage with tabs for Community and AI Coach
   - [x] Add Insights route to navigation
+- [x] Step 15: African-Specific Features (WEEK 1 CRITICAL)
+  - [x] Create MarketDayCard with pattern detection algorithm
+  - [x] Implement market day prediction and countdown
+  - [x] Add restocking suggestions based on market patterns
+  - [x] Show market vs regular day revenue comparison
+  - [x] Create MpesaConnectCard (mock integration)
+  - [x] Add connected/disconnected states with benefits display
+  - [x] Implement OfflineIndicator with pending transaction count
+  - [x] Add online/offline event listeners
+  - [x] Create SeasonalAlerts component
+  - [x] Implement school fees season warnings (Jan/May/Sep)
+  - [x] Add harvest season opportunities (Oct/Nov)
+  - [x] Add rainy season transport cost alerts
+  - [x] Add holiday season sales predictions
+  - [x] Integrate all African features into Dashboard
+  - [x] Add OfflineIndicator to App.tsx
 
 ## Notes
 - **Authentication**: Email/password (no SMS provider needed)
@@ -124,6 +140,10 @@
 ✅ **Delete Confirmation** - Safe transaction deletion with dialogs
 ✅ **Community Insights** - Anonymous peer comparison and rankings
 ✅ **AI Business Coach** - Conversational AI with voice input support
+✅ **Market Day Intelligence** - Pattern detection and predictions
+✅ **M-Pesa Integration** - Mock connection card with benefits
+✅ **Offline Support** - Offline indicator with pending sync count
+✅ **Seasonal Alerts** - School fees, harvest, rainy season warnings
 
 ## Technical Stack
 - **Frontend**: React + TypeScript + Vite + Tailwind CSS + shadcn/ui
