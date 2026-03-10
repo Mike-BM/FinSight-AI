@@ -2,6 +2,7 @@ import DashboardPage from './pages/DashboardPage';
 import TransactionsPage from './pages/TransactionsPage';
 import PredictionsPage from './pages/PredictionsPage';
 import InsightsPage from './pages/InsightsPage';
+import GamificationPage from './pages/GamificationPage';
 import SettingsPage from './pages/SettingsPage';
 import LoginPage from './pages/LoginPage';
 import type { ReactNode } from 'react';
@@ -33,6 +34,11 @@ const routes: RouteConfig[] = [
     name: 'Insights',
     path: '/insights',
     element: <InsightsPage />,
+  },
+  {
+    name: 'Rewards',
+    path: '/rewards',
+    element: <GamificationPage />,
   },
   {
     name: 'Settings',

@@ -245,7 +245,45 @@ A comprehensive financial intelligence platform designed specifically for Africa
 - Business training and webinars
 - Legal consultation services
 
-### 2.19 Settings
+### 2.19 Gamification & Achievement System
+- Achievement tracking system with multiple categories:
+  - First Steps: Log first transaction (10 points)
+  - Consistent Trader: Log transactions for 7 days straight (50 points)
+  - Smart Saver: Save 20% of income for one month (100 points)
+  - Future Planner: Generate 10 AI predictions (75 points)
+  - Credit Builder: Reach credit score of 70+ (150 points)
+  - Market Master: Track 20 market day sales (100 points)
+- Points-based leveling system with titles:
+  - Level 1: Beginner Trader
+  - Level 2: Emerging Entrepreneur
+  - Level 3: Growing Business
+  - Level 4: Market Leader
+  - Level 5: Business Mogul
+  - Level 6+: Industry Titan
+- Visual celebration animations with confetti effects when achievements are unlocked
+- Achievement badges with color-coded icons (emerald, orange, blue, purple, teal, amber)
+- Progress tracking towards next level
+- Total points display with level progression indicator
+- Achievement grid showing locked and unlocked achievements
+- Celebration modal with achievement details and points earned
+
+### 2.20 WhatsApp Integration
+- WhatsApp notification preferences with customizable settings:
+  - Daily Summary: Daily transaction summary at 6 PM
+  - Low Balance Alert: Warning when balance drops below KSh 10,000
+  - Prediction Ready: Notification when new AI predictions are available
+  - Market Day Reminder: Alert 1 day before market day
+  - Bill Due Reminder: Notification for upcoming bill payments
+  - Achievement Unlocked: Celebration message for new achievements
+- WhatsApp connection status indicator
+- Phone number verification for WhatsApp notifications
+- Enable/disable toggle for each notification type
+- Test notification functionality
+- Notification frequency settings
+- Quiet hours configuration
+- Message template customization
+
+### 2.21 Settings
 - Language selection (English, Swahili, French) with dialect options
 - User profile management with photo upload
 - Business type and location settings with verification
@@ -275,6 +313,10 @@ A comprehensive financial intelligence platform designed specifically for Africa
 - Verification status
 - Notification preferences
 - Security settings
+- Achievement progress
+- Total points
+- Current level
+- WhatsApp notification settings
 
 ### 3.2 Transaction Data
 - Transaction ID
@@ -380,6 +422,24 @@ A comprehensive financial intelligence platform designed specifically for Africa
 - Conversion data
 - Leaderboard rankings
 
+### 3.11 Achievement Data
+- Achievement ID
+- User ID
+- Achievement type
+- Unlock timestamp
+- Points earned
+- Progress tracking
+- Celebration status
+
+### 3.12 WhatsApp Notification Data
+- User ID
+- WhatsApp phone number
+- Connection status
+- Notification preferences
+- Last notification timestamp
+- Notification history
+- Delivery status
+
 ## 4. User Interface Components
 
 ### 4.1 Key Components
@@ -403,6 +463,8 @@ A comprehensive financial intelligence platform designed specifically for Africa
 - Subscription Tier Card: Feature comparison, upgrade prompts, ROI calculator, and payment options
 - Referral Widget: Code display, invite button, progress tracker, leaderboard, and social sharing
 - M-Pesa Connect Card: Sync status, last sync time, auto-sync toggle, and balance display
+- Achievement System Card: Points display, level indicator, achievement grid, progress bars, celebration modal
+- WhatsApp Connect Card: Connection status, notification preferences, enable/disable toggles, test notification button
 
 ### 4.2 Design Guidelines
 - Mobile-first responsive design with tablet and desktop optimization
@@ -413,8 +475,11 @@ A comprehensive financial intelligence platform designed specifically for Africa
   - Slate (neutral)
   - Purple (premium features)
   - Blue (information)
-- Use of shadcn/ui components: Button, Card, Input, Dialog, Select, Badge, Progress, Tabs, Avatar, Tooltip, Popover, Sheet
+  - Orange (gamification)
+  - Teal (achievements)
+- Use of shadcn/ui components: Button, Card, Input, Dialog, Select, Badge, Progress, Tabs, Avatar, Tooltip, Popover, Sheet, Switch
 - Animation library: Framer Motion for smooth transitions and micro-interactions
+- Confetti library: canvas-confetti for achievement celebrations
 - Chart library: Recharts for data visualization with custom themes
 - Icons: Lucide React with custom African-inspired icons
 - African-inspired warm color accents and patterns
@@ -553,6 +618,22 @@ A comprehensive financial intelligence platform designed specifically for Africa
 - Credit behavior analytics for bank partners
 - Government and NGO reporting
 
+### 5.16 Achievement API
+- Fetch user achievements with unlock status
+- Track achievement progress with real-time updates
+- Calculate points and level with progression logic
+- Trigger achievement unlock with celebration
+- Fetch achievement leaderboard
+- Update achievement statistics
+
+### 5.17 WhatsApp Notification API
+- Connect WhatsApp account with verification
+- Update notification preferences
+- Send notifications via WhatsApp with template support
+- Track notification delivery status
+- Test notification functionality
+- Fetch notification history
+
 ## 6. Multilingual Support
 - Supported languages: English, Swahili, French with dialect variations
 - Language switcher in settings page with preview
@@ -571,6 +652,7 @@ A comprehensive financial intelligence platform designed specifically for Africa
 - Caching layer for performance optimization
 - CDN for static assets
 - Background job processing for async tasks
+- WhatsApp Business API integration
 
 ### 7.2 Performance Requirements
 - Works on 2G networks with adaptive content loading
@@ -594,6 +676,8 @@ A comprehensive financial intelligence platform designed specifically for Africa
 - Offline indicator with real-time status and manual sync
 - Data compression for efficient network usage
 - Security: HTTPS, data encryption, secure authentication
+- Gamification animations with confetti effects
+- WhatsApp notification delivery with retry logic
 
 ## 8. Implementation Priority
 
@@ -610,6 +694,13 @@ A comprehensive financial intelligence platform designed specifically for Africa
 3. Seasonal alerts with preparation timeline
 4. Pro tier upgrade flows with ROI calculator
 5. Referral system with leaderboard
+
+### Week 3 (Engagement)
+1. Gamification and achievement system with celebration animations
+2. WhatsApp integration with notification preferences
+3. Points and leveling system with progression tracking
+4. Achievement unlock celebrations with confetti effects
+5. WhatsApp daily summaries and alerts
 
 ### Full Implementation Priority
 1. Project setup and configuration with CI/CD
@@ -631,11 +722,13 @@ A comprehensive financial intelligence platform designed specifically for Africa
 17. Family/Business separation with tax optimization
 18. Subscription tier system with flexible payment options
 19. Referral program with social sharing
-20. Value-added services integration with marketplace
-21. UI polish and animations with accessibility
-22. Performance optimization and testing
-23. Security audit and compliance
-24. Deployment with monitoring
+20. Gamification and achievement system with animations
+21. WhatsApp integration with notification management
+22. Value-added services integration with marketplace
+23. UI polish and animations with accessibility
+24. Performance optimization and testing
+25. Security audit and compliance
+26. Deployment with monitoring
 
 ## 9. AI Prediction Logic
 
@@ -846,9 +939,92 @@ The AI system analyzes the last 90 days of transaction history and generates:
 - Financial health score for both personal and business with improvement tips
 - Tax optimization recommendations based on separation with compliance checking
 
-## 18. Monetization Model
+## 18. Gamification & Achievement System Logic
 
-### 18.1 Freemium Tiers
+### 18.1 Achievement Tracking
+- Monitor user statistics in real-time:
+  - Transaction count
+  - Streak days (consecutive days with transactions)
+  - Savings rate percentage
+  - Predictions generated count
+  - Credit score value
+  - Market day sales count
+- Evaluate achievement conditions automatically
+- Trigger achievement unlock when conditions are met
+- Calculate points earned for each achievement
+
+### 18.2 Points and Leveling System
+- Accumulate points from unlocked achievements
+- Calculate user level based on total points (100 points per level)
+- Assign level titles:
+  - Level 1 (0-99 points): Beginner Trader
+  - Level 2 (100-199 points): Emerging Entrepreneur
+  - Level 3 (200-299 points): Growing Business
+  - Level 4 (300-399 points): Market Leader
+  - Level 5 (400-499 points): Business Mogul
+  - Level 6+ (500+ points): Industry Titan
+- Display progress towards next level
+- Show points needed to reach next level
+
+### 18.3 Celebration Animations
+- Trigger confetti animation when achievement is unlocked
+- Display celebration modal with achievement details
+- Show achievement icon, title, description, and points earned
+- Auto-dismiss celebration after 5 seconds
+- Smooth animations using Framer Motion
+- Visual feedback with color-coded badges
+
+### 18.4 Achievement Display
+- Grid layout showing all achievements
+- Visual distinction between locked and unlocked achievements
+- Color-coded icons based on achievement category
+- Progress indicators for partially completed achievements
+- Achievement details on hover or tap
+- Total points and current level prominently displayed
+
+## 19. WhatsApp Integration Logic
+
+### 19.1 Connection Setup
+- Phone number verification for WhatsApp
+- WhatsApp Business API integration
+- Connection status tracking (connected/disconnected)
+- Reconnection handling with retry logic
+- Security verification for message delivery
+
+### 19.2 Notification Management
+- Configurable notification types:
+  - Daily Summary: Transaction summary at 6 PM
+  - Low Balance Alert: Warning at KSh 10,000 threshold
+  - Prediction Ready: New AI predictions available
+  - Market Day Reminder: 1 day before market day
+  - Bill Due Reminder: Upcoming bill payments
+  - Achievement Unlocked: New achievement celebrations
+- Enable/disable toggle for each notification type
+- Default settings for new users
+- Notification frequency controls
+- Quiet hours configuration (no notifications during specified times)
+
+### 19.3 Message Delivery
+- Template-based messages with personalization
+- Rich formatting with emojis and formatting
+- Transaction summaries with key metrics
+- Alert messages with actionable recommendations
+- Achievement celebrations with congratulatory messages
+- Delivery status tracking (sent/delivered/read/failed)
+- Retry logic for failed deliveries
+- Message history tracking
+
+### 19.4 User Preferences
+- Customizable notification thresholds
+- Language preference for WhatsApp messages
+- Test notification functionality
+- Notification preview before enabling
+- Opt-out option for all notifications
+- Individual notification type controls
+
+## 20. Monetization Model
+
+### 20.1 Freemium Tiers
 - Free Tier: 50 transactions/month, basic features, 7-day predictions
 - Pro Tier: KSh 500/month, unlimited transactions, AI predictions, M-Pesa sync, advanced analytics
 - Business Tier: KSh 2,000/month, multi-location, team access, API access, dedicated support
@@ -857,7 +1033,7 @@ The AI system analyzes the last 90 days of transaction history and generates:
 - Flexible payment options (monthly, quarterly, annual) with discounts
 - Free trial for Pro and Business tiers with onboarding
 
-### 18.2 Transaction Fees (B2B Revenue)
+### 20.2 Transaction Fees (B2B Revenue)
 - Partner with MFIs and banks with revenue sharing
 - 2-3% origination fee on approved loans with transparent pricing
 - Revenue share: 70% FinSight, 30% lender with performance incentives
@@ -865,7 +1041,7 @@ The AI system analyzes the last 90 days of transaction history and generates:
 - One-click apply functionality with instant approval
 - Loan marketplace with multiple lenders and competitive rates
 
-### 18.3 Data Insights (B2B)
+### 20.3 Data Insights (B2B)
 - Sell anonymized business intelligence reports with customizable parameters
 - Retail trends reports: $500 per report with regular updates
 - Credit behavior data for bank partners with risk assessment
@@ -873,7 +1049,7 @@ The AI system analyzes the last 90 days of transaction history and generates:
 - Admin dashboard showing data contribution with opt-out option
 - Custom research projects with premium pricing
 
-### 18.4 Referral Program
+### 20.4 Referral Program
 - Generate unique referral codes with custom branding
 - Track referrals and conversions with funnel analysis
 - Reward: 1 month Pro free per successful referral with unlimited earning
@@ -883,7 +1059,7 @@ The AI system analyzes the last 90 days of transaction history and generates:
 - Social sharing integration with pre-filled messages
 - Referral analytics dashboard with performance metrics
 
-### 18.5 Value-Added Services
+### 20.5 Value-Added Services
 - Tax filing assistance: KSh 1,000/year with expert review and filing
 - Business registration help: KSh 2,500 one-time with document preparation and submission
 - Insurance partnerships: crop, health, business with instant quotes and enrollment
@@ -893,14 +1069,14 @@ The AI system analyzes the last 90 days of transaction history and generates:
 - Business training and webinars with certification
 - Legal consultation services with affordable rates
 
-### 18.6 Additional Revenue Streams
+### 20.6 Additional Revenue Streams
 - Premium features: advanced analytics, custom reports, API access
 - White-label solutions for banks and MFIs
 - Advertising from relevant business service providers
 - Commission from supplier marketplace
 - Data storage upgrades for large businesses
 
-## 19. Demo Script for Pitch
+## 21. Demo Script for Pitch
 
 Brian runs a vegetable stall in Nairobi. Every Saturday, he earns KSh 25,000 at the market. But every Tuesday, he's broke.
 
@@ -914,66 +1090,99 @@ The AI Coach helps him plan: Stock up on tomatoes before Wednesday's market, the
 
 Brian joins a digital chama with 9 other vendors. His credit score jumps to 78. He compares his KSh 80,000 monthly revenue to the community average of KSh 65,000 - he's in the top 30%.
 
+As Brian logs his first transaction, he unlocks the First Steps achievement and earns 10 points. After a week of consistent tracking, he becomes a Consistent Trader with 50 more points. His phone buzzes with a WhatsApp message: Daily Summary - You earned KSh 18,500 today, 15% above average. Great work!
+
 Today, Brian doesn't just survive. He plans. He grows. He wins.
 
 FinSight AI: The financial brain for Africa's 44 million SMEs. Turning data into decisions, predictions into profits.
 
-## 20. Success Metrics
+## 22. Success Metrics
 
-### 20.1 User Engagement
+### 22.1 User Engagement
 - Daily active users (DAU) and monthly active users (MAU)
 - Average session duration and frequency
 - Transaction entry rate (transactions per user per month)
-- Feature adoption rates (predictions, AI coach, peer insights)
+- Feature adoption rates (predictions, AI coach, peer insights, gamification, WhatsApp)
 - Retention rates (7-day, 30-day, 90-day)
+- Achievement unlock rate
+- WhatsApp notification engagement rate
 
-### 20.2 Business Impact
+### 22.2 Business Impact
 - User-reported revenue growth
 - Credit score improvements over time
 - Loan approval rates and amounts
 - Chama participation and savings rates
 - Cost reduction from AI recommendations
 
-### 20.3 Platform Performance
+### 22.3 Platform Performance
 - Prediction accuracy rates
 - AI coach satisfaction ratings
 - Offline sync success rates
 - App performance metrics (load time, crash rate)
 - Customer support ticket volume and resolution time
+- WhatsApp message delivery rate
 
-### 20.4 Revenue Metrics
+### 22.4 Revenue Metrics
 - Conversion rates (Free to Pro, Pro to Business)
 - Average revenue per user (ARPU)
 - Customer lifetime value (LTV)
 - Referral program effectiveness
 - B2B revenue from loans and data insights
 
-## 21. Future Enhancements
+### 22.5 Gamification Metrics
+- Achievement unlock rate per user
+- Average points per user
+- Level distribution across user base
+- Time to first achievement
+- Correlation between gamification engagement and retention
 
-### 21.1 Advanced Features
+### 22.6 WhatsApp Metrics
+- WhatsApp connection rate
+- Notification opt-in rate by type
+- Message delivery and read rates
+- User satisfaction with WhatsApp notifications
+- Impact on user engagement and retention
+
+## 23. Future Enhancements
+
+### 23.1 Advanced Features
 - Inventory management with stock tracking and reorder alerts
 - Employee management with payroll and attendance
 - Customer relationship management (CRM) with loyalty programs
 - Supply chain optimization with vendor management
 - Multi-business portfolio management
 
-### 21.2 AI Capabilities
+### 23.2 AI Capabilities
 - Predictive maintenance for equipment-based businesses
 - Dynamic pricing recommendations based on demand
 - Customer behavior analysis and segmentation
 - Fraud detection and prevention
 - Automated bookkeeping and reconciliation
 
-### 21.3 Ecosystem Expansion
+### 23.3 Ecosystem Expansion
 - Marketplace for business services and supplies
 - Peer-to-peer lending within chamas
 - Business networking and collaboration tools
 - Educational content and certification programs
 - Government grant and funding opportunity matching
 
-### 21.4 Geographic Expansion
+### 23.4 Geographic Expansion
 - Expansion to other African countries with localization
 - Multi-currency support for cross-border trade
 - Regional market intelligence and benchmarking
 - Local payment method integrations
 - Regulatory compliance for each market
+
+### 23.5 Enhanced Gamification
+- Seasonal challenges and competitions
+- Team-based achievements for chamas
+- Leaderboards with regional rankings
+- Virtual rewards and badges marketplace
+- Social sharing of achievements
+
+### 23.6 Advanced Communication
+- SMS fallback for WhatsApp notifications
+- Voice call alerts for critical notifications
+- In-app messaging with AI coach
+- Push notifications with rich media
+- Email digest options

@@ -120,7 +120,13 @@ export default function DashboardPage() {
   const mobileMoneyPercentage = 100 - cashPercentage;
 
   // Generate dynamic insights
-  const insights = [];
+  const insights: Array<{
+    type: 'success' | 'warning' | 'info';
+    icon: React.ComponentType<{ className?: string }>;
+    title: string;
+    message: string;
+  }> = [];
+  
   if (stats.recent_transactions.length < 10) {
     insights.push({
       type: 'info',
