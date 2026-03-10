@@ -5,6 +5,8 @@ import { CashFlowChart } from '@/components/dashboard/CashFlowChart';
 import { MarketDayCard } from '@/components/african/MarketDayCard';
 import { MpesaConnectCard } from '@/components/african/MpesaConnectCard';
 import { SeasonalAlerts } from '@/components/african/SeasonalAlerts';
+import { PredictiveAlerts } from '@/components/alerts/PredictiveAlerts';
+import { ProTierUpgrade } from '@/components/monetization/ProTierUpgrade';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -383,8 +385,21 @@ export default function DashboardPage() {
 
           {/* Right Column */}
           <div className="space-y-4">
+            {/* Predictive Alerts */}
+            <PredictiveAlerts
+              transactions={stats.recent_transactions}
+              balance={stats.balance}
+            />
+
             {/* Seasonal Alerts */}
             <SeasonalAlerts currentMonth={new Date().getMonth()} />
+
+            {/* Pro Tier Upgrade */}
+            <ProTierUpgrade
+              currentPlan="free"
+              transactionCount={stats.recent_transactions.length}
+              limitReached={stats.recent_transactions.length >= 50}
+            />
             
             {/* Recent Transactions */}
             <Card className="card-enhanced">
