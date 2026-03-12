@@ -22,6 +22,8 @@ export default function PredictionsPage() {
 
   const handleGenerateForecast = async () => {
     if (!user) return;
+    if (loading) return; // Prevent double-clicks
+
     setLoading(true);
 
     try {
@@ -38,13 +40,15 @@ export default function PredictionsPage() {
       if (data && data.predictions) {
         setPredictions(data.predictions);
         setConfidence(data.overall_confidence || 0);
-        toast.success(t.forecast_generated);
+        toast.success(t.forecast_generated || 'Forecast generated successfully!');
+      } else {
+        throw new Error('No prediction data received');
       }
     } catch (error: any) {
       console.error('Error generating forecast:', error);
-      toast.error(error.message || 'Failed to generate forecast');
+      toast.error(error.message || 'Failed to generate forecast. Please try again.');
     } finally {
-      setLoading(false);
+      setLoading(false); // ALWAYS reset, even on error
     }
   };
 

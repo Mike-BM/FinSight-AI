@@ -7,6 +7,7 @@ import { MpesaConnectCard } from '@/components/african/MpesaConnectCard';
 import { SeasonalAlerts } from '@/components/african/SeasonalAlerts';
 import { PredictiveAlerts } from '@/components/alerts/PredictiveAlerts';
 import { ProTierUpgrade } from '@/components/monetization/ProTierUpgrade';
+import { SimpleAnalytics } from '@/components/analytics/SimpleAnalytics';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -184,7 +185,7 @@ export default function DashboardPage() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
             <h1 className="text-3xl font-bold gradient-text">{t.dashboard_title}</h1>
-            <p className="text-muted-foreground">Welcome back, {profile?.name || 'User'}</p>
+            <p className="text-muted-foreground">Welcome back! Here's your business overview.</p>
           </div>
           {stats.recent_transactions.length < 5 && (
             <Button onClick={handleSeedDemoData} disabled={seeding} variant="outline">
@@ -193,6 +194,9 @@ export default function DashboardPage() {
             </Button>
           )}
         </div>
+
+        {/* Analytics Overview */}
+        <SimpleAnalytics />
 
         {/* Alerts */}
         {stats.alert && (

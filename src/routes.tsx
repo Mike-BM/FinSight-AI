@@ -3,6 +3,7 @@ import TransactionsPage from './pages/TransactionsPage';
 import PredictionsPage from './pages/PredictionsPage';
 import InsightsPage from './pages/InsightsPage';
 import GamificationPage from './pages/GamificationPage';
+import GojoPage from './pages/GojoPage';
 import SettingsPage from './pages/SettingsPage';
 import LoginPage from './pages/LoginPage';
 import type { ReactNode } from 'react';
@@ -39,6 +40,11 @@ const routes: RouteConfig[] = [
     name: 'Rewards',
     path: '/rewards',
     element: <GamificationPage />,
+  },
+  {
+    name: 'Gojo Factor',
+    path: '/gojo',
+    element: <GojoPage />,
   },
   {
     name: 'Settings',
