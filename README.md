@@ -209,12 +209,14 @@ npm run build
 
 # Deploy to Miaoda
 npm run deploy
+
 👥 Team
 Table
-Name	Role	Contact
+Name	Role	
 Team Member Brian Michael, AI Developer and Data Analyst 
-Team Member	Victor Muriuki UI/UX Designer	LinkedIn
-Team Member	Mohammed Abbas Full Stack Developer,	LinkedIn
+Team Member	Victor Muriuki UI/UX Designer	
+Team Member	Mohammed Abbas Full Stack Developer
+
 📄 License
 MIT License — see LICENSE for details.
 🙏 Acknowledgments
@@ -222,12 +224,10 @@ Gojo & Company for financial inclusion principles
 Miaoda for the rapid deployment platform
 Supabase for open-source Firebase alternative
 African micro-entrepreneurs who inspired this solution
+
 📞 Contact
 Project Link: https://github.com/Mike-BM/FinSight-AI
 Live Demo: https://app-9zl6sbmag1z5.appmedo.com
 
 
 
-
-git commit -m "Add comprehensive project documentation"
-git push origin main
